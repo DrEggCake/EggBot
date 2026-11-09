@@ -41,6 +41,9 @@ import com.dreggcake.src.TicketSystem.AutoBot.AutoCloseToggle;
 import com.dreggcake.src.TicketSystem.AutoBot.TicketActivityListener;
 import com.dreggcake.src.TicketSystem.Listeners.StaffPingGuard;
 import com.dreggcake.src.Utility.Emoji;
+import com.dreggcake.src.Utility.RuntimeValues;
+import com.dreggcake.src.Utility.ServerIpProvider;
+import com.dreggcake.src.Utility.ConfigServerIpProvider;
 import net.dv8tion.jda.api.JDA;
 import net.dv8tion.jda.api.JDABuilder;
 import net.dv8tion.jda.api.entities.Activity;
@@ -75,7 +78,7 @@ public class Main extends ListenerAdapter {
 
         jda.addEventListener(new MessageLogging());
         jda.addEventListener(new MemberLogging());
-        jda.addEventListener(new Ip());
+        jda.addEventListener(new Ip(new ConfigServerIpProvider()));
         jda.addEventListener(new Store());
         jda.addEventListener(new Set());
         jda.addEventListener(new InviteCommand());
@@ -121,12 +124,19 @@ public class Main extends ListenerAdapter {
         private int currentIndex = 0;
 
         ActivityChanger() {
-            String ip = Config.getString("messages.ip", "your.server.ip");
+            String ip = primaryJavaIp();
             this.activities = new Activity[]{
                     Activity.playing(ip),
                     Activity.listening(ip),
                     Activity.watching(ip)
             };
+        }
+
+        private String primaryJavaIp() {
+            if (RuntimeValues.JAVA_IPS == null || RuntimeValues.JAVA_IPS.isEmpty()) {
+                return "your.server.ip";
+            }
+            return RuntimeValues.JAVA_IPS.get(0);
         }
 
         @Override

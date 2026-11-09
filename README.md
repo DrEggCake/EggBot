@@ -130,7 +130,13 @@ Partner:
 messages:
   serverName: "Your Server"
   footerText: "Your Server"
-  ip: "your.server.ip"
+  ips:
+    java:
+      - "play.example.com:25565"
+      - "play2.example.com"
+    bedrock:
+      - "bedrock.example.com:19132"
+  port: 29032
   store: "https://your-store.example.com/"
   voteLinks:
     - "https://example.com/vote"

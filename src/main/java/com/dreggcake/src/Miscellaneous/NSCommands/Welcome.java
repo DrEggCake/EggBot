@@ -13,6 +13,7 @@ import net.dv8tion.jda.api.hooks.ListenerAdapter;
 import java.awt.*;
 import java.time.Instant;
 import com.dreggcake.src.Utility.Channels;
+import com.dreggcake.src.Utility.RuntimeValues;
 import com.dreggcake.src.Config.Config;
 
 public class Welcome extends ListenerAdapter {
@@ -39,7 +40,7 @@ public class Welcome extends ListenerAdapter {
 
                         "👥 **Members:** " + guild.getMemberCount() + "th member\n\n" +
 
-                        "💻 **Java IP:** **"+Config.getString("messages.ip","your.server.ip")+"**\n" +
+                        "💻 **Java IP:** **" + javaIp() + "**\n" +
                         "🛒 **Store:** "+Config.getString("messages.store","https://your-store.example.com/")
         );
 
@@ -63,6 +64,13 @@ public class Welcome extends ListenerAdapter {
                 .addEmbeds(embed.build())
                 .setComponents(ActionRow.of(rules, store))
                 .queue();
+    }
+
+    private String javaIp() {
+        if (RuntimeValues.JAVA_IPS == null || RuntimeValues.JAVA_IPS.isEmpty()) {
+            return "Not configured";
+        }
+        return RuntimeValues.JAVA_IPS.get(0);
     }
 }
 
