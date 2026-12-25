@@ -10,6 +10,7 @@ public final class Roles {
 
     // ================== Staff ==================
     public static Role OWNER;
+    public static Role CO_OWNER;
     public static Role DEV;
     public static Role MANAGER;
     public static Role SR_ADMIN;
@@ -46,6 +47,7 @@ public final class Roles {
 
     public static void load(Guild guild) {
         OWNER = ConfigResolver.role(guild, "staffRoleID.ownerRoleID");
+        CO_OWNER = ConfigResolver.role(guild, "staffRoleID.coOwnerRoleID");
         DEV = ConfigResolver.role(guild, "staffRoleID.devRoleID");
         MANAGER = ConfigResolver.role(guild, "staffRoleID.managerRoleID");
         SR_ADMIN = ConfigResolver.role(guild, "staffRoleID.srAdminRoleID");

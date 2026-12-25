@@ -105,7 +105,7 @@ autoModBypassChannelsID:
   countingID: "..."
   spammingID: "..."
 
-staffRoleID:        # owner, dev, manager, srAdmin, jrAdmin, srMod, jrMod,
+staffRoleID:        # owner, coOwner, dev, manager, srAdmin, jrAdmin, srMod, jrMod,
                     # support, staff, bossDesigner, builder, mediaManager
   ownerRoleID: "..."
   # ...

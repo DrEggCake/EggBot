@@ -11,6 +11,7 @@ public class StaffRoles {
 
     private final List<Role> universalStaffRoles = List.of(
             Roles.OWNER,
+            Roles.CO_OWNER,
             Roles.DEV,
             Roles.MANAGER,
             Roles.MEDIA_MANAGER,
